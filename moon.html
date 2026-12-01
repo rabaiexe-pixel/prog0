@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>Hello</title>
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.3/lib/p5.js"></script>
+    
+</head>
+
+<body>
+    <script>
+
+let W = 10;
+let H = 20;
+
+let x = 400;
+let y = 400;
+
+let v = 0;
+let G = 0.5;
+
+let fuel = 200;
+let fdm = 800/fuel;
+
+// Called by the p5 framework, after it is loaded
+// https://p5js.org/reference/p5/setup/
+function setup() {
+  createCanvas(800, 800);
+  frameRate(30); // call draw X times a second
+}
+
+// Called by the p5 framework periodically
+// https://p5js.org/reference/p5/draw/
+function draw() {
+  background(240);
+  fill(20,20,20)
+  rect(x, y-H, W, H);
+
+  fill (0,200,0);
+  rect(10, 10, fuel*fdm, 10);
+ 
+let a = G;
+
+if (keyIsDown(" ")&& fuel > 0){
+    a += -0.9;
+    fill(255, 204, 0)
+    triangle(x,y,x+W,y,x+W/2,y+4);
+    fuel -= 1;
+}
+ v += a;
+ y += v;
+ if (y>= 800){
+    console.log(v);
+
+    if (v >1.5){
+        background(200,0,0);
+    }
+    noLoop();
+ }
+}
+
+
+// Called by the p5 framework when a key is pressed by the user
+// https://p5js.org/reference/p5/keyPressed/
+
+
+    </script>
+</body>
+</html>
